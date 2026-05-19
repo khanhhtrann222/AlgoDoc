@@ -1,0 +1,97 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "katex/dist/katex.min.css";
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  :root {
+    --bg-body: #f7f8fa;
+    --bg-surface: #ffffff;
+    --text-primary: #111111;
+    --text-body: #222222;
+    --text-muted: #555555;
+    --border: #e5e7eb;
+    --primary: #004b91;
+    --code-bg: #f2f2f2;
+    --pre-bg: #f0f0f0;
+  }
+
+  .dark {
+    --bg-body: #11111b; /* Crust */
+    --bg-surface: #1e1e2e; /* Base */
+    --text-primary: #cdd6f4; /* Text */
+    --text-body: #bac2de; /* Subtext1 */
+    --text-muted: #a6adc8; /* Subtext0 */
+    --border: #313244; /* Surface0 */
+    --primary: #89b4fa; /* Blue */
+    --code-bg: #313244;
+    --pre-bg: #181825; /* Mantle */
+  }
+
+  body {
+    @apply font-sans bg-[var(--bg-body)] text-[var(--text-body)] antialiased;
+  }
+}
+
+/* Classic OJ Markdown Content Styles */
+.prose {
+  @apply max-w-none text-[15px] leading-relaxed dark:text-[var(--text-body)];
+}
+
+.prose h1, .prose h2, .prose h3 {
+  @apply font-semibold mt-6 mb-3 text-[var(--text-primary)] border-b border-[var(--border)] pb-1;
+}
+.prose h1 { @apply text-2xl; }
+.prose h2 { @apply text-xl; }
+.prose h3 { @apply text-lg; }
+
+.prose p {
+  @apply mb-4;
+}
+
+.prose ul {
+  @apply list-disc list-inside mb-4 pl-2;
+}
+
+.prose ol {
+  @apply list-decimal list-inside mb-4 pl-2;
+}
+
+.prose pre {
+  @apply bg-[var(--pre-bg)] border border-[var(--border)] p-3 rounded-none overflow-x-auto text-[13px] font-mono mb-4 text-[var(--text-body)];
+}
+
+.prose code {
+  @apply bg-[var(--code-bg)] px-1 py-0.5 rounded-none font-mono text-[14px] text-red-600 dark:text-[#f38ba8];
+}
+
+/* Don't style code blocks inside pre with the inline code styling */
+.prose pre code {
+  @apply bg-transparent px-0 py-0 text-inherit;
+}
+
+.prose blockquote {
+  @apply pl-3 border-l-4 border-gray-300 dark:border-[#585b70] text-gray-600 dark:text-[#bac2de] italic mb-4 bg-gray-50 dark:bg-[#181825] py-1;
+}
+
+.prose a {
+  @apply text-[var(--primary)] hover:underline;
+}
+
+.prose table {
+  @apply w-full mb-4 border-collapse text-left;
+}
+
+.prose th, .prose td {
+  @apply border border-[var(--border)] px-3 py-2;
+}
+
+.prose th {
+  @apply bg-gray-100 dark:bg-[#313244] font-semibold;
+}
